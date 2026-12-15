@@ -108,7 +108,7 @@ footer{text-align:center;padding:18px;color:#778592;font-size:12px}
 <button id="saveButton" type="submit" style="margin-top:14px">Add Link</button>
 <button id="cancelEdit" class="secondary hidden" type="button" style="margin-top:14px">Cancel Edit</button>
 </form></div>
-<div class="card" id="adminProjects" style="margin-top:16px">
+<div class="card hidden" id="adminProjects" style="margin-top:16px">
 <h2>Manage Projects</h2>
 <p class="muted">Add projects, rename existing projects, enable or disable access, and safely delete unused projects. Disabled projects are hidden from Engineers; existing records are preserved.</p>
 <form id="projectForm">
@@ -220,7 +220,7 @@ function login(name,pw){var email;try{email=loginEmailForUsername(name)}catch(e)
 function showPortal(){
  byId("loginCard").classList.add("hidden");byId("forgotCard").classList.add("hidden");byId("recoveryCard").classList.add("hidden");byId("portalCard").classList.remove("hidden");
  byId("welcomeTitle").textContent=currentRole==="admin"?"Admin Dashboard":"Engineer Dashboard";byId("roleLabel").textContent=currentRole==="admin"?"Signed in as Admin":"Signed in as Engineer";
- byId("adminPanel").classList.toggle("hidden",currentRole!=="admin");byId("adminSoftware").classList.toggle("hidden",currentRole!=="admin");
+ byId("adminPanel").classList.toggle("hidden",currentRole!=="admin");byId("adminSoftware").classList.toggle("hidden",currentRole!=="admin");byId("adminProjects").classList.toggle("hidden",currentRole!=="admin");
  byId("adminSitePanel").classList.toggle("hidden",currentRole!=="admin");byId("engineerSiteForm").classList.toggle("hidden",currentRole!=="engineer"&&currentRole!=="admin");
  byId("tabSite").classList.remove("hidden");clearMessage("portalMessage");
  loadProjects().then(function(){loadLinks();if(currentRole==="admin"){loadUsers();loadSiteRecords()}}).catch(function(e){showMessage("portalMessage","Could not load projects: "+e.message)});
