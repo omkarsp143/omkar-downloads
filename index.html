@@ -94,7 +94,7 @@ footer{text-align:center;padding:18px;color:#778592;font-size:12px}
 <div class="tabs"><button id="tabSoftware" class="active" type="button">Software Downloads</button><button id="tabSite" type="button">Site Access Details</button></div>
 <div id="softwarePanel">
 <p class="muted">Choose your project and select Download to open the approved file link.</p>
-<div class="grid-two"><div><label for="softwareProjectFilter">Project Type</label><select id="softwareProjectFilter"><option value="">All Projects</option></select></div></div>
+<div class="grid-two"><div><label for="softwareProjectFilter">Project Type</label><select id="softwareProjectFilter"><option value="">Select Project</option></select></div></div>
 <div id="softwareList" class="list" style="margin-top:14px"></div>
 <div id="portalMessage" class="message"></div>
 <div id="adminSoftware" class="admin hidden">
@@ -219,13 +219,13 @@ function showForgot(){byId("loginCard").classList.add("hidden");byId("forgotCard
 function setOptions(id,items,firstLabel,keepValue){var s=byId(id),old=keepValue?s.value:"";s.innerHTML="";if(firstLabel!==null){var o=document.createElement("option");o.value="";o.textContent=firstLabel;s.appendChild(o)}
  items.forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.name;s.appendChild(o)});if(old)s.value=old}
 function loadProjects(){return functionRequest({action:"project_list"}).then(function(r){projects=r.data.projects||[];
- setOptions("softwareProjectFilter",projects,"All Projects",true);setOptions("softwareProject",projects,"Select Project",true);setOptions("siteProject",projects,"Select Project",true);setOptions("siteFilterProject",projects,"All Projects",true);setOptions("siteEditProject",projects,"Select Project",true);
+ setOptions("softwareProjectFilter",projects,"Select Project",false);setOptions("softwareProject",projects,"Select Project",true);setOptions("siteProject",projects,"Select Project",true);setOptions("siteFilterProject",projects,"All Projects",true);setOptions("siteEditProject",projects,"Select Project",true);
  })}
 function loadLinks(){byId("softwareList").innerHTML='<p class="muted">Loading software links...</p>';
  return request("GET",SUPABASE_URL+"/rest/v1/software_links?select=id,project_id,name,download_url,created_at&order=created_at.desc",null,currentSession.access_token).then(function(r){links=r.data||[];renderLinks()}).catch(function(e){byId("softwareList").innerHTML="";showMessage("portalMessage","Could not load links: "+e.message)})}
 function safeUrl(v){try{var a=document.createElement("a");a.href=v;return a.protocol==="https:"||a.protocol==="http:"}catch(e){return false}}
 function projectName(id){for(var i=0;i<projects.length;i++)if(projects[i].id===id)return projects[i].name;return "Unassigned"}
-function renderLinks(){var list=byId("softwareList");list.innerHTML="";var filter=byId("softwareProjectFilter").value;var visible=links.filter(function(l){return !filter||l.project_id===filter});
+function renderLinks(){var list=byId("softwareList");list.innerHTML="";var filter=byId("softwareProjectFilter").value;if(!filter){list.innerHTML='<p class="muted">Please select a project to view the available software downloads.</p>';return}var visible=links.filter(function(l){return l.project_id===filter});
  if(!visible.length){list.innerHTML='<p class="muted">No software links found for this project.</p>';return}
  visible.forEach(function(l){var row=document.createElement("div"),left=document.createElement("div"),n=document.createElement("div"),sub=document.createElement("div"),acts=document.createElement("div");
  row.className="item";left.style.flex="1";n.className="item-name";n.textContent=l.name;sub.className="item-sub";sub.textContent=projectName(l.project_id);left.appendChild(n);left.appendChild(sub);acts.className="item-actions";
