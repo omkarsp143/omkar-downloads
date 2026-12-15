@@ -5,62 +5,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATOS Software Download Portal</title>
 <style>
-:root{--blue:#0067a8;--navy:#12324a;--bg:#f4f7fb;--line:#dbe3ec;--muted:#607080}
+:root{--blue:#0067a8;--navy:#12324a;--bg:#f4f7fb;--line:#dbe3ec;--muted:#607080;--green:#21652d}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#1b2733}
 header{background:#fff;border-bottom:1px solid var(--line);padding:18px 22px}
-.head{max-width:1050px;margin:auto;display:flex;align-items:center;gap:14px}
+.head{max-width:1150px;margin:auto;display:flex;align-items:center;gap:14px}
 .logo{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:var(--blue)}
 h1{margin:0;color:var(--navy);font-size:22px}
 .subtitle,.status{color:var(--muted);font-size:13px}
 .subtitle{margin-top:5px}
-main{max-width:900px;margin:30px auto;padding:0 16px 30px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 6px 24px rgba(22,46,70,.05)}
+main{max-width:1150px;margin:28px auto;padding:0 16px 30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(22,46,70,.05);margin-bottom:18px}
 .narrow{max-width:440px;margin:35px auto}
 h2{margin:0 0 8px;font-size:20px;color:var(--navy)}
+h3{margin:0 0 8px;color:var(--navy);font-size:17px}
 .muted{color:var(--muted);font-size:14px;line-height:1.5}
-label{display:block;font-weight:600;font-size:13px;margin:17px 0 7px}
-input{width:100%;padding:12px 13px;border:1px solid #c8d3df;border-radius:8px;font-size:15px}
-button,.btn{border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:11px 15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 7px}
+input,select{width:100%;padding:11px 12px;border:1px solid #c8d3df;border-radius:8px;font-size:14px;background:#fff;color:#1b2733}
+button,.btn{border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 button:disabled{opacity:.6;cursor:wait}
-.full{width:100%;margin-top:20px}
+.full{width:100%;margin-top:18px}
 .secondary{background:#eaf2f8;color:#164765}
 .danger{background:#a92e36}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.message{display:none;margin-top:14px;border-radius:8px;padding:11px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.success{background:#24733b}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.message{display:none;margin-top:12px;border-radius:8px;padding:11px 12px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
 .message.show{display:block}
 .message.error{background:#fff0f0;color:#8a2028;border:1px solid #f2caca}
 .message.ok{background:#eef9f0;color:#21652d;border:1px solid #cce8d1}
-.list{display:grid;gap:12px}
-.item{border:1px solid var(--line);border-radius:10px;padding:15px;display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.list{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .item-name{font-weight:700;overflow-wrap:anywhere}
-.item-actions{display:flex;gap:8px;flex-wrap:wrap}
-.admin{border-top:1px solid var(--line);margin-top:25px;padding-top:22px}
+.item-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.item-actions{display:flex;gap:7px;flex-wrap:wrap}
+.admin{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
 .form-grid{display:grid;grid-template-columns:1fr 2fr auto;gap:10px;align-items:end}
 .form-grid label{margin-top:10px}
-.form-grid button{min-height:42px}
+.form-grid button{min-height:41px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .hidden{display:none!important}
 .text-button{background:transparent;color:var(--blue);padding:10px 0;margin-top:8px}
-footer{text-align:center;padding:18px;color:#778592;font-size:12px}
 .section-note{margin:4px 0 12px}
-@media(max-width:640px){.card{padding:18px}.form-grid{grid-template-columns:1fr}.form-grid button{width:100%}h1{font-size:18px}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.tabs button.active{background:var(--navy);color:#fff}
+.panel{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f5f8fb;color:var(--navy)}
+.small{font-size:12px}
+.badge{display:inline-block;background:#eaf2f8;color:#164765;padding:4px 7px;border-radius:6px;font-size:11px;font-weight:700}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.note{font-size:12px;color:var(--muted);margin-top:5px}
+footer{text-align:center;padding:18px;color:#778592;font-size:12px}
+@media(max-width:700px){.card{padding:16px}.form-grid,.grid-two,.grid-three{grid-template-columns:1fr}.form-grid button{width:100%}h1{font-size:18px}main{margin-top:18px}}
 </style>
 </head>
 <body>
-<header>
-<div class="head">
-<div class="logo">ATOS</div>
-<div><h1>Software Download Portal</h1><div class="subtitle">AtoS India · Software Links</div></div>
-</div>
-</header>
+<header><div class="head"><div class="logo">ATOS</div><div><h1>Software Download Portal</h1><div class="subtitle">ATOS India · Software Links & Site Access Details</div></div></div></header>
 <main>
 <section id="loginCard" class="card narrow">
 <h2>Sign in</h2>
 <form id="loginForm">
-<label for="userId">User ID</label>
-<input id="userId" autocomplete="username" placeholder="Enter User ID" required>
-<label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+<label for="userId">User ID</label><input id="userId" autocomplete="username" placeholder="Enter User ID" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
 <button id="loginButton" class="full" type="submit">Login</button>
 </form>
 <button id="forgotButton" class="text-button" type="button">Forgot password?</button>
@@ -68,81 +77,97 @@ footer{text-align:center;padding:18px;color:#778592;font-size:12px}
 </section>
 
 <section id="forgotCard" class="card narrow hidden">
-<h2>Reset password</h2>
-<p class="muted">Enter your Portal User ID. We will send a password reset link to the email registered for that account.</p>
-<form id="forgotForm">
-<label for="forgotUserId">User ID</label>
-<input id="forgotUserId" autocomplete="username" placeholder="omkar or omkarsp" required>
-<button id="forgotSubmit" class="full" type="submit">Send reset email</button>
-</form>
-<button id="backToLogin" class="text-button" type="button">Back to Login</button>
-<div id="forgotMessage" class="message"></div>
+<h2>Reset password</h2><p class="muted">Enter your Portal User ID. We will send a password reset link to the email registered for that account.</p>
+<form id="forgotForm"><label for="forgotUserId">User ID</label><input id="forgotUserId" autocomplete="username" placeholder="omkar or omkarsp" required><button id="forgotSubmit" class="full" type="submit">Send reset email</button></form>
+<button id="backToLogin" class="text-button" type="button">Back to Login</button><div id="forgotMessage" class="message"></div>
 </section>
 
 <section id="recoveryCard" class="card narrow hidden">
-<h2>Choose a new password</h2>
-<p class="muted">Enter your new password below. Use at least 8 characters.</p>
-<form id="recoveryForm">
-<label for="recoveryPassword">New Password</label>
-<input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required>
-<label for="recoveryConfirm">Confirm New Password</label>
-<input id="recoveryConfirm" type="password" autocomplete="new-password" minlength="8" required>
-<button id="recoverySubmit" class="full" type="submit">Update Password</button>
-</form>
+<h2>Choose a new password</h2><p class="muted">Enter your new password below. Use at least 8 characters.</p>
+<form id="recoveryForm"><label for="recoveryPassword">New Password</label><input id="recoveryPassword" type="password" autocomplete="new-password" minlength="8" required><label for="recoveryConfirm">Confirm New Password</label><input id="recoveryConfirm" type="password" autocomplete="new-password" minlength="8" required><button id="recoverySubmit" class="full" type="submit">Update Password</button></form>
 <div id="recoveryMessage" class="message"></div>
 </section>
 
-<section id="portalCard" class="card hidden">
-<div class="topline">
-<div><h2 id="welcomeTitle">Software Links</h2><div id="roleLabel" class="status"></div></div>
-<button id="logoutButton" class="secondary" type="button">Logout</button>
-</div>
-<p class="muted">Choose Download to open the file link. Large files can be hosted on Google Drive or another approved company location.</p>
-<div id="softwareList" class="list"></div>
+<section id="portalCard" class="hidden">
+<div class="card">
+<div class="topline"><div><h2 id="welcomeTitle">Portal</h2><div id="roleLabel" class="status"></div></div><button id="logoutButton" class="secondary" type="button">Logout</button></div>
+<div class="tabs"><button id="tabSoftware" class="active" type="button">Software Downloads</button><button id="tabSite" type="button">Site Access Details</button></div>
+<div id="softwarePanel">
+<p class="muted">Choose your project and select Download to open the approved file link.</p>
+<div class="grid-two"><div><label for="softwareProjectFilter">Project Type</label><select id="softwareProjectFilter"><option value="">All Projects</option></select></div></div>
+<div id="softwareList" class="list" style="margin-top:14px"></div>
 <div id="portalMessage" class="message"></div>
-
-<section id="adminPanel" class="admin hidden">
+<div id="adminSoftware" class="admin hidden">
 <h2>Manage Software Links</h2>
-<form id="softwareForm">
-<input id="editId" type="hidden">
-<div class="form-grid">
+<form id="softwareForm"><input id="editId" type="hidden">
+<div class="grid-three">
+<div><label for="softwareProject">Project Type</label><select id="softwareProject" required></select></div>
 <div><label for="softwareName">Software / File Name</label><input id="softwareName" placeholder="e.g. FCC Tool" required></div>
 <div><label for="softwareUrl">Download URL</label><input id="softwareUrl" type="url" placeholder="https://..." required></div>
-<button id="saveButton" type="submit">Add Link</button>
 </div>
-<button id="cancelEdit" class="secondary hidden" type="button" style="margin-top:10px">Cancel Edit</button>
-</form>
-
-<div class="admin">
-<h2>Engineer User Management</h2>
-<p class="muted section-note">Create engineer accounts, change User IDs, reset passwords, or delete engineer accounts.</p>
-<form id="addUserForm">
-<div class="form-grid">
-<div><label for="newUsername">New User ID</label><input id="newUsername" placeholder="e.g. engineer01" autocomplete="off" required></div>
-<div><label for="newUserPassword">Initial Password</label><input id="newUserPassword" type="password" placeholder="Minimum 8 characters" minlength="8" required></div>
-<button id="addUserButton" type="submit">Add User</button>
-</div>
-</form>
-<div id="userMessage" class="message"></div>
-<div id="userList" class="list" style="margin-top:14px"></div>
+<button id="saveButton" type="submit" style="margin-top:14px">Add Link</button>
+<button id="cancelEdit" class="secondary hidden" type="button" style="margin-top:14px">Cancel Edit</button>
+</form></div>
 </div>
 
-<div class="admin">
-<h2>Admin Account</h2>
-<p class="muted section-note">Admin User ID is fixed as <strong>omkar</strong>. You can update the password here.</p>
-<form id="adminAccountForm">
-<div class="form-grid" style="grid-template-columns:1fr auto">
-<div><label for="adminNewPassword">New Admin Password</label><input id="adminNewPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required></div>
-<button id="saveAdminAccount" type="submit">Update Password</button>
+<div id="sitePanel" class="hidden">
+<div id="engineerSiteForm" class="card">
+<h2>Submit Site Access Details</h2>
+<p class="muted">Enter the site connection details. Use the single field below for the site's IP Address or AnyDesk ID.</p>
+<form id="siteSubmitForm">
+<div class="grid-two">
+<div><label for="siteProject">Project Type *</label><select id="siteProject" required><option value="">Select Project</option></select></div>
+<div><label for="siteSap">SAP Code *</label><input id="siteSap" maxlength="80" placeholder="Enter SAP Code" required></div>
 </div>
-</form>
-<div id="adminAccountMessage" class="message"></div>
+<label for="siteName">Site Name *</label><input id="siteName" maxlength="200" placeholder="Enter Site Name" required>
+<label for="siteAccessValue">Site IP Address & AnyDesk ID *</label><input id="siteAccessValue" maxlength="200" placeholder="Enter IP Address or AnyDesk ID" required>
+<label for="sitePassword">Password (Optional)</label><input id="sitePassword" type="text" maxlength="500" autocomplete="off" placeholder="Enter password if applicable">
+<button id="siteSubmitButton" class="full" type="submit">Save Site Access Details</button>
+</form><div id="siteSubmitMessage" class="message"></div>
 </div>
-</section>
+
+<div id="adminSitePanel" class="hidden">
+<div class="card">
+<div class="topline"><div><h2>Site Access Records</h2><p class="muted section-note">Admin-only records, password view, edit, delete, history and Excel export.</p></div><div class="actions"><button id="refreshSites" class="secondary" type="button">Refresh</button><button id="exportSites" class="success" type="button">Export Excel</button></div></div>
+<div class="grid-two">
+<div><label for="siteFilterProject">Filter by Project</label><select id="siteFilterProject"><option value="">All Projects</option></select></div>
+<div><label for="siteFilterSap">Search SAP Code / Site Name</label><input id="siteFilterSap" placeholder="Search"></div>
+</div>
+<div id="siteAdminMessage" class="message"></div>
+<div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Project</th><th>SAP Code</th><th>Site Name</th><th>IP Address / AnyDesk ID</th><th>Password</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="siteTableBody"><tr><td colspan="7">No records loaded.</td></tr></tbody></table></div>
+</div>
+<div id="siteEditCard" class="card hidden">
+<h3>Edit Site Access Record</h3><form id="siteEditForm"><input id="siteEditId" type="hidden">
+<div class="grid-two"><div><label for="siteEditProject">Project Type *</label><select id="siteEditProject" required></select></div><div><label for="siteEditSap">SAP Code *</label><input id="siteEditSap" required maxlength="80"></div></div>
+<label for="siteEditName">Site Name *</label><input id="siteEditName" required maxlength="200">
+<label for="siteEditAccess">Site IP Address & AnyDesk ID *</label><input id="siteEditAccess" required maxlength="200">
+<label for="siteEditPassword">New Password (leave blank to keep existing)</label><input id="siteEditPassword" type="text" maxlength="500" autocomplete="off">
+<div class="actions" style="margin-top:14px"><button id="siteEditSave" type="submit">Save Changes</button><button id="siteEditCancel" class="secondary" type="button">Cancel</button></div>
+</form><div id="siteEditMessage" class="message"></div>
+</div>
+<div id="historyCard" class="card hidden">
+<div class="topline"><h3>IP Address / AnyDesk ID History</h3><button id="closeHistory" class="secondary" type="button">Close</button></div>
+<div class="table-wrap"><table><thead><tr><th>Previous Value</th><th>New Value</th><th>Changed By (User ID)</th><th>Changed At</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="adminPanel" class="card hidden">
+<div class="admin" style="margin-top:0;padding-top:0;border-top:0">
+<h2>Engineer User Management</h2><p class="muted section-note">Create engineer accounts, change User IDs, reset passwords, or delete engineer accounts.</p>
+<form id="addUserForm"><div class="form-grid"><div><label for="newUsername">New User ID</label><input id="newUsername" placeholder="e.g. engineer01" autocomplete="off" required></div><div><label for="newUserPassword">Initial Password</label><input id="newUserPassword" type="password" placeholder="Minimum 8 characters" minlength="8" required></div><button id="addUserButton" type="submit">Add User</button></div></form>
+<div id="userMessage" class="message"></div><div id="userList" class="list" style="margin-top:14px"></div>
+</div>
+<div class="admin"><h2>Admin Account</h2><p class="muted section-note">Admin User ID is fixed as <strong>omkar</strong>. You can update the password here.</p>
+<form id="adminAccountForm"><div class="form-grid" style="grid-template-columns:1fr auto"><div><label for="adminNewPassword">New Admin Password</label><input id="adminNewPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required></div><button id="saveAdminAccount" type="submit">Update Password</button></div></form><div id="adminAccountMessage" class="message"></div>
+</div>
+</div>
 </section>
 </main>
 <footer>Software Download Portal</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 /* ES5-compatible frontend for Chromium 51. */
 var SUPABASE_URL="https://bpbcngyzdxpujlczyuan.supabase.co";
@@ -154,296 +179,116 @@ var ENGINEER_EMAIL="omkar.atos@outlook.com";
 var FUNCTION_URL=SUPABASE_URL+"/functions/v1/manage-users";
 var STORAGE_KEY="atos_portal_session_v1";
 var REDIRECT_URL="https://omkarsp143.github.io/omkar-downloads/";
-var currentSession=null,currentUser=null,currentRole=null,links=[];
+var currentSession=null,currentUser=null,currentRole=null,links=[],projects=[],siteRecords=[];
 
 function byId(id){return document.getElementById(id)}
-function showMessage(id,msg,type){var e=byId(id);e.textContent=msg;e.className="message show "+(type||"error")}
-function clearMessage(id){var e=byId(id);e.textContent="";e.className="message"}
+function showMessage(id,msg,type){var e=byId(id);if(!e)return;e.textContent=msg;e.className="message show "+(type||"error")}
+function clearMessage(id){var e=byId(id);if(e){e.textContent="";e.className="message"}}
 function saveSession(s){currentSession=s;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}}
 function clearSession(){currentSession=null;currentUser=null;currentRole=null;try{localStorage.removeItem(STORAGE_KEY)}catch(e){}}
 function readSession(){try{var s=localStorage.getItem(STORAGE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
-
 function request(method,url,body,token,headers){
  return new Promise(function(resolve,reject){
-  var x=new XMLHttpRequest();
-  x.open(method,url,true);
-  x.setRequestHeader("apikey",SUPABASE_PUBLISHABLE_KEY);
-  x.setRequestHeader("Accept","application/json");
+  var x=new XMLHttpRequest();x.open(method,url,true);
+  x.setRequestHeader("apikey",SUPABASE_PUBLISHABLE_KEY);x.setRequestHeader("Accept","application/json");
   if(body!==null&&typeof body!=="undefined")x.setRequestHeader("Content-Type","application/json");
   x.setRequestHeader("Authorization","Bearer "+(token||SUPABASE_PUBLISHABLE_KEY));
   if(headers){for(var h in headers)if(Object.prototype.hasOwnProperty.call(headers,h))x.setRequestHeader(h,headers[h])}
-  x.onreadystatechange=function(){
-   if(x.readyState===4){
-    var d={};
-    try{d=x.responseText?JSON.parse(x.responseText):{}}catch(e){d={message:x.responseText}}
-    if(x.status>=200&&x.status<300)resolve({data:d,status:x.status});
-    else reject(new Error((d&&(d.msg||d.message||d.error_description||d.error))||("HTTP "+x.status)));
-   }
-  };
+  x.onreadystatechange=function(){if(x.readyState===4){var d={};try{d=x.responseText?JSON.parse(x.responseText):{}}catch(e){d={message:x.responseText}}
+   if(x.status>=200&&x.status<300)resolve({data:d,status:x.status});else reject(new Error((d&&(d.msg||d.message||d.error_description||d.error))||("HTTP "+x.status)))}};
   x.onerror=function(){reject(new Error("Network request failed. Check internet and TLS connectivity."))};
-  x.ontimeout=function(){reject(new Error("Request timed out."))};
-  x.timeout=30000;
+  x.ontimeout=function(){reject(new Error("Request timed out."))};x.timeout=30000;
   x.send(body!==null&&typeof body!=="undefined"?JSON.stringify(body):null);
  });
 }
-function functionRequest(p){
- if(!currentSession||!currentSession.access_token)return Promise.reject(new Error("Please sign in again."));
- return request("POST",FUNCTION_URL,p,currentSession.access_token);
-}
-function loginEmailForUsername(name){
- var u=name.replace(/^\s+|\s+$/g,"").toLowerCase();
- if(u==="omkar")return ADMIN_EMAIL;
- if(u==="omkarsp")return ENGINEER_EMAIL;
- if(!/^[a-z0-9._-]{3,40}$/.test(u))throw new Error("User ID must contain 3-40 letters, numbers, dots, underscores or hyphens.");
- return u+"@portal.invalid";
-}
-function roleForUser(u){
- if(!u)return null;
- if(u.id===ADMIN_UID)return "admin";
- if(u.id===ENGINEER_UID)return "engineer";
- if(u.app_metadata&&u.app_metadata.portal_role==="admin")return "admin";
- if(u.app_metadata&&u.app_metadata.portal_role==="engineer")return "engineer";
- return null;
-}
-function login(name,pw){
- var email;
- try{email=loginEmailForUsername(name)}catch(e){return Promise.reject(e)}
- return request("POST",SUPABASE_URL+"/auth/v1/token?grant_type=password",{email:email,password:pw},null).then(function(r){
-  var s=r.data;
-  if(!s||!s.access_token||!s.user)throw new Error("Login response did not contain a valid session.");
-  var role=roleForUser(s.user);
-  if(!role)throw new Error("This account is not registered for this portal. Contact Admin.");
-  saveSession(s);currentUser=s.user;currentRole=role;showPortal();
- });
-}
+function functionRequest(p){if(!currentSession||!currentSession.access_token)return Promise.reject(new Error("Please sign in again."));return request("POST",FUNCTION_URL,p,currentSession.access_token)}
+function loginEmailForUsername(name){var u=name.replace(/^\s+|\s+$/g,"").toLowerCase();if(u==="omkar")return ADMIN_EMAIL;if(u==="omkarsp")return ENGINEER_EMAIL;if(!/^[a-z0-9._-]{3,40}$/.test(u))throw new Error("User ID must contain 3-40 letters, numbers, dots, underscores or hyphens.");return u+"@portal.invalid"}
+function roleForUser(u){if(!u)return null;if(u.id===ADMIN_UID)return "admin";if(u.id===ENGINEER_UID)return "engineer";if(u.app_metadata&&u.app_metadata.portal_role==="admin")return "admin";if(u.app_metadata&&u.app_metadata.portal_role==="engineer")return "engineer";return null}
+function login(name,pw){var email;try{email=loginEmailForUsername(name)}catch(e){return Promise.reject(e)}
+ return request("POST",SUPABASE_URL+"/auth/v1/token?grant_type=password",{email:email,password:pw},null).then(function(r){var s=r.data;if(!s||!s.access_token||!s.user)throw new Error("Login response did not contain a valid session.");var role=roleForUser(s.user);if(!role)throw new Error("This account is not registered for this portal. Contact Admin.");saveSession(s);currentUser=s.user;currentRole=role;showPortal()})}
 function showPortal(){
- byId("loginCard").classList.add("hidden");
- byId("forgotCard").classList.add("hidden");
- byId("recoveryCard").classList.add("hidden");
- byId("portalCard").classList.remove("hidden");
- byId("welcomeTitle").textContent=currentRole==="admin"?"Admin Dashboard":"Software Download Links";
- byId("roleLabel").textContent=currentRole==="admin"?"Signed in as Admin":"Signed in as Engineer";
- byId("adminPanel").classList.toggle("hidden",currentRole!=="admin");
- clearMessage("portalMessage");loadLinks();
- if(currentRole==="admin")loadUsers();
+ byId("loginCard").classList.add("hidden");byId("forgotCard").classList.add("hidden");byId("recoveryCard").classList.add("hidden");byId("portalCard").classList.remove("hidden");
+ byId("welcomeTitle").textContent=currentRole==="admin"?"Admin Dashboard":"Engineer Dashboard";byId("roleLabel").textContent=currentRole==="admin"?"Signed in as Admin":"Signed in as Engineer";
+ byId("adminPanel").classList.toggle("hidden",currentRole!=="admin");byId("adminSoftware").classList.toggle("hidden",currentRole!=="admin");
+ byId("adminSitePanel").classList.toggle("hidden",currentRole!=="admin");byId("engineerSiteForm").classList.toggle("hidden",currentRole!=="engineer"&&currentRole!=="admin");
+ byId("tabSite").classList.remove("hidden");clearMessage("portalMessage");
+ loadProjects().then(function(){loadLinks();if(currentRole==="admin"){loadUsers();loadSiteRecords()}}).catch(function(e){showMessage("portalMessage","Could not load projects: "+e.message)});
 }
-function showLogin(){
- byId("portalCard").classList.add("hidden");
- byId("forgotCard").classList.add("hidden");
- byId("recoveryCard").classList.add("hidden");
- byId("loginCard").classList.remove("hidden");
+function showLogin(){byId("portalCard").classList.add("hidden");byId("forgotCard").classList.add("hidden");byId("recoveryCard").classList.add("hidden");byId("loginCard").classList.remove("hidden")}
+function showForgot(){byId("loginCard").classList.add("hidden");byId("forgotCard").classList.remove("hidden");clearMessage("forgotMessage")}
+function setOptions(id,items,firstLabel,keepValue){var s=byId(id),old=keepValue?s.value:"";s.innerHTML="";if(firstLabel!==null){var o=document.createElement("option");o.value="";o.textContent=firstLabel;s.appendChild(o)}
+ items.forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.name;s.appendChild(o)});if(old)s.value=old}
+function loadProjects(){return functionRequest({action:"project_list"}).then(function(r){projects=r.data.projects||[];
+ setOptions("softwareProjectFilter",projects,"All Projects",true);setOptions("softwareProject",projects,"Select Project",true);setOptions("siteProject",projects,"Select Project",true);setOptions("siteFilterProject",projects,"All Projects",true);setOptions("siteEditProject",projects,"Select Project",true);
+ })}
+function loadLinks(){byId("softwareList").innerHTML='<p class="muted">Loading software links...</p>';
+ return request("GET",SUPABASE_URL+"/rest/v1/software_links?select=id,project_id,name,download_url,created_at&order=created_at.desc",null,currentSession.access_token).then(function(r){links=r.data||[];renderLinks()}).catch(function(e){byId("softwareList").innerHTML="";showMessage("portalMessage","Could not load links: "+e.message)})}
+function safeUrl(v){try{var a=document.createElement("a");a.href=v;return a.protocol==="https:"||a.protocol==="http:"}catch(e){return false}}
+function projectName(id){for(var i=0;i<projects.length;i++)if(projects[i].id===id)return projects[i].name;return "Unassigned"}
+function renderLinks(){var list=byId("softwareList");list.innerHTML="";var filter=byId("softwareProjectFilter").value;var visible=links.filter(function(l){return !filter||l.project_id===filter});
+ if(!visible.length){list.innerHTML='<p class="muted">No software links found for this project.</p>';return}
+ visible.forEach(function(l){var row=document.createElement("div"),left=document.createElement("div"),n=document.createElement("div"),sub=document.createElement("div"),acts=document.createElement("div");
+ row.className="item";left.style.flex="1";n.className="item-name";n.textContent=l.name;sub.className="item-sub";sub.textContent=projectName(l.project_id);left.appendChild(n);left.appendChild(sub);acts.className="item-actions";
+ if(safeUrl(l.download_url)){var a=document.createElement("a");a.className="btn";a.href=l.download_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Download";acts.appendChild(a)}
+ if(currentRole==="admin"){var b=document.createElement("button"),d=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Edit";b.addEventListener("click",(function(x){return function(){startEdit(x)}})(l));d.className="danger";d.type="button";d.textContent="Delete";d.addEventListener("click",(function(x){return function(){deleteLink(x)}})(l));acts.appendChild(b);acts.appendChild(d)}
+ row.appendChild(left);row.appendChild(acts);list.appendChild(row)});
 }
-function showForgot(){
- byId("loginCard").classList.add("hidden");
- byId("forgotCard").classList.remove("hidden");
- clearMessage("forgotMessage");
+function startEdit(l){byId("editId").value=l.id;byId("softwareProject").value=l.project_id||"";byId("softwareName").value=l.name;byId("softwareUrl").value=l.download_url;byId("saveButton").textContent="Save Changes";byId("cancelEdit").classList.remove("hidden")}
+function resetEdit(){byId("editId").value="";byId("softwareForm").reset();byId("saveButton").textContent="Add Link";byId("cancelEdit").classList.add("hidden")}
+function deleteLink(l){if(currentRole!=="admin"||!window.confirm('Delete "'+l.name+'"?'))return;request("DELETE",SUPABASE_URL+"/rest/v1/software_links?id=eq."+encodeURIComponent(l.id),null,currentSession.access_token,{"Prefer":"return=minimal"}).then(function(){showMessage("portalMessage","Software link deleted.","ok");loadLinks()}).catch(function(e){showMessage("portalMessage","Could not delete link: "+e.message)})}
+function loadUsers(){byId("userList").innerHTML='<p class="muted">Loading users...</p>';functionRequest({action:"list"}).then(function(r){renderUsers(r.data.users||[])}).catch(function(e){byId("userList").innerHTML="";showMessage("userMessage","Could not load users: "+e.message)})}
+function renderUsers(users){var list=byId("userList");list.innerHTML="";if(!users.length){list.innerHTML='<p class="muted">No engineer accounts found.</p>';return}
+ users.forEach(function(u){var row=document.createElement("div"),lab=document.createElement("div"),acts=document.createElement("div");row.className="item";lab.className="item-name";lab.textContent=u.username+" · engineer";acts.className="item-actions";
+ var ren=document.createElement("button"),res=document.createElement("button"),del=document.createElement("button");ren.className="secondary";ren.textContent="Change User ID";ren.type="button";
+ ren.addEventListener("click",(function(user){return function(){var next=window.prompt("Enter new User ID for "+user.username,user.username);if(next===null)return;functionRequest({action:"rename",user_id:user.id,username:next}).then(function(){showMessage("userMessage","User ID updated.","ok");loadUsers()}).catch(function(e){showMessage("userMessage",e.message)})}})(u));
+ res.className="secondary";res.textContent="Reset Password";res.type="button";res.addEventListener("click",(function(user){return function(){var pw=window.prompt("Enter new password (minimum 8 characters) for "+user.username);if(pw===null)return;if(pw.length<8){showMessage("userMessage","Password must be at least 8 characters.");return}functionRequest({action:"reset_password",user_id:user.id,password:pw}).then(function(){showMessage("userMessage","Password reset successfully.","ok")}).catch(function(e){showMessage("userMessage",e.message)})}})(u));
+ del.className="danger";del.textContent="Delete";del.type="button";del.addEventListener("click",(function(user){return function(){if(!window.confirm("Delete engineer account "+user.username+"? This cannot be undone."))return;functionRequest({action:"delete",user_id:user.id}).then(function(){showMessage("userMessage","User deleted.","ok");loadUsers()}).catch(function(e){showMessage("userMessage",e.message)})}})(u));
+ acts.appendChild(ren);acts.appendChild(res);acts.appendChild(del);row.appendChild(lab);row.appendChild(acts);list.appendChild(row)});
 }
-function loadLinks(){
- byId("softwareList").innerHTML='<p class="muted">Loading software links...</p>';
- return request("GET",SUPABASE_URL+"/rest/v1/software_links?select=id,name,download_url,created_at&order=created_at.desc",null,currentSession.access_token).then(function(r){
-  links=r.data||[];renderLinks();
- }).catch(function(e){byId("softwareList").innerHTML="";showMessage("portalMessage","Could not load links: "+e.message)});
+function loadSiteRecords(){if(currentRole!=="admin")return;byId("siteTableBody").innerHTML='<tr><td colspan="7">Loading records...</td></tr>';
+ var p=byId("siteFilterProject").value,s=byId("siteFilterSap").value.replace(/^\s+|\s+$/g,"");
+ functionRequest({action:"site_list",project_id:p||undefined,sap_code:s||undefined}).then(function(r){siteRecords=r.data.records||[];renderSiteRecords()}).catch(function(e){byId("siteTableBody").innerHTML='<tr><td colspan="7">Could not load records.</td></tr>';showMessage("siteAdminMessage","Could not load Site Access records: "+e.message)})}
+function formatDate(v){if(!v)return "";try{return new Date(v).toLocaleString()}catch(e){return v}}
+function renderSiteRecords(){var body=byId("siteTableBody");body.innerHTML="";if(!siteRecords.length){body.innerHTML='<tr><td colspan="7">No Site Access records found.</td></tr>';return}
+ siteRecords.forEach(function(r){var tr=document.createElement("tr");var vals=[r.project_name,r.sap_code,r.site_name,r.site_access_value, r.password?"Available":"Not provided",formatDate(r.updated_at)];
+ vals.forEach(function(v,i){var td=document.createElement("td");td.textContent=v||"";if(i===4&&r.password){var b=document.createElement("button");b.className="secondary";b.type="button";b.textContent="Show";b.addEventListener("click",function(){if(b.textContent==="Show"){td.textContent=r.password;b.textContent="Hide";td.appendChild(b)}else{td.textContent="Available";b.textContent="Show";td.appendChild(b)}});td.appendChild(b)}tr.appendChild(td)});
+ var td=document.createElement("td"),acts=document.createElement("div");acts.className="actions";var edit=document.createElement("button"),hist=document.createElement("button"),del=document.createElement("button");
+ edit.className="secondary";edit.textContent="Edit";edit.type="button";edit.addEventListener("click",(function(x){return function(){openSiteEdit(x)}})(r));
+ hist.className="secondary";hist.textContent="History";hist.type="button";hist.addEventListener("click",(function(x){return function(){loadSiteHistory(x)}})(r));
+ del.className="danger";del.textContent="Delete";del.type="button";del.addEventListener("click",(function(x){return function(){deleteSite(x)}})(r));
+ acts.appendChild(edit);acts.appendChild(hist);acts.appendChild(del);td.appendChild(acts);tr.appendChild(td);body.appendChild(tr)});
 }
-function safeUrl(v){
- try{var a=document.createElement("a");a.href=v;return a.protocol==="https:"||a.protocol==="http:"}catch(e){return false}
-}
-function renderLinks(){
- var list=byId("softwareList");list.innerHTML="";
- if(!links.length){list.innerHTML='<p class="muted">No software links added yet. Admin can add the first link below.</p>';return}
- links.forEach(function(l){
-  var row=document.createElement("div"),n=document.createElement("div"),acts=document.createElement("div");
-  row.className="item";n.className="item-name";n.textContent=l.name;acts.className="item-actions";
-  if(safeUrl(l.download_url)){
-   var a=document.createElement("a");a.className="btn";a.href=l.download_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Download";acts.appendChild(a);
-  }
-  if(currentRole==="admin"){
-   var b=document.createElement("button"),d=document.createElement("button");
-   b.className="secondary";b.type="button";b.textContent="Edit";
-   b.addEventListener("click",(function(x){return function(){startEdit(x)}})(l));
-   d.className="danger";d.type="button";d.textContent="Delete";
-   d.addEventListener("click",(function(x){return function(){deleteLink(x)}})(l));
-   acts.appendChild(b);acts.appendChild(d);
-  }
-  row.appendChild(n);row.appendChild(acts);list.appendChild(row);
- });
-}
-function startEdit(l){
- byId("editId").value=l.id;byId("softwareName").value=l.name;byId("softwareUrl").value=l.download_url;
- byId("saveButton").textContent="Save Changes";byId("cancelEdit").classList.remove("hidden");
-}
-function resetEdit(){
- byId("editId").value="";byId("softwareForm").reset();byId("saveButton").textContent="Add Link";byId("cancelEdit").classList.add("hidden");
-}
-function deleteLink(l){
- if(currentRole!=="admin"||!window.confirm('Delete "'+l.name+'"?'))return;
- request("DELETE",SUPABASE_URL+"/rest/v1/software_links?id=eq."+encodeURIComponent(l.id),null,currentSession.access_token,{"Prefer":"return=minimal"}).then(function(){
-  showMessage("portalMessage","Software link deleted.","ok");loadLinks();
- }).catch(function(e){showMessage("portalMessage","Could not delete link: "+e.message)});
-}
-function loadUsers(){
- byId("userList").innerHTML='<p class="muted">Loading users...</p>';
- functionRequest({action:"list"}).then(function(r){renderUsers(r.data.users||[])}).catch(function(e){
-  byId("userList").innerHTML="";showMessage("userMessage","Could not load users: "+e.message);
- });
-}
-function renderUsers(users){
- var list=byId("userList");list.innerHTML="";
- if(!users.length){list.innerHTML='<p class="muted">No engineer accounts found.</p>';return}
- users.forEach(function(u){
-  var row=document.createElement("div"),lab=document.createElement("div"),acts=document.createElement("div");
-  row.className="item";lab.className="item-name";lab.textContent=u.username+" · engineer";acts.className="item-actions";
-  var ren=document.createElement("button"),res=document.createElement("button"),del=document.createElement("button");
-  ren.className="secondary";ren.textContent="Change User ID";ren.type="button";
-  ren.addEventListener("click",(function(user){return function(){
-   var next=window.prompt("Enter new User ID for "+user.username,user.username);
-   if(next===null)return;
-   functionRequest({action:"rename",user_id:user.id,username:next}).then(function(){
-    showMessage("userMessage","User ID updated.","ok");loadUsers();
-   }).catch(function(e){showMessage("userMessage",e.message)});
-  }})(u));
-  res.className="secondary";res.textContent="Reset Password";res.type="button";
-  res.addEventListener("click",(function(user){return function(){
-   var pw=window.prompt("Enter new password (minimum 8 characters) for "+user.username);
-   if(pw===null)return;
-   if(pw.length<8){showMessage("userMessage","Password must be at least 8 characters.");return}
-   functionRequest({action:"reset_password",user_id:user.id,password:pw}).then(function(){
-    showMessage("userMessage","Password reset successfully.","ok");
-   }).catch(function(e){showMessage("userMessage",e.message)});
-  }})(u));
-  del.className="danger";del.textContent="Delete";del.type="button";
-  del.addEventListener("click",(function(user){return function(){
-   if(!window.confirm("Delete engineer account "+user.username+"? This cannot be undone."))return;
-   functionRequest({action:"delete",user_id:user.id}).then(function(){
-    showMessage("userMessage","User deleted.","ok");loadUsers();
-   }).catch(function(e){showMessage("userMessage",e.message)});
-  }})(u));
-  acts.appendChild(ren);acts.appendChild(res);acts.appendChild(del);row.appendChild(lab);row.appendChild(acts);list.appendChild(row);
- });
-}
+function openSiteEdit(r){byId("siteEditId").value=r.id;byId("siteEditProject").value=r.project_id;byId("siteEditSap").value=r.sap_code;byId("siteEditName").value=r.site_name;byId("siteEditAccess").value=r.site_access_value;byId("siteEditPassword").value="";byId("siteEditCard").classList.remove("hidden");clearMessage("siteEditMessage");byId("siteEditCard").scrollIntoView()}
+function loadSiteHistory(r){byId("historyCard").classList.remove("hidden");byId("historyTableBody").innerHTML='<tr><td colspan="4">Loading history...</td></tr>';functionRequest({action:"site_history",site_access_id:r.id}).then(function(res){var b=byId("historyTableBody");b.innerHTML="";var h=res.data.history||[];if(!h.length){b.innerHTML='<tr><td colspan="4">No history available.</td></tr>';return}h.forEach(function(x){var tr=document.createElement("tr");[x.old_access_value||"(Initial value)",x.new_access_value||"",x.changed_by||"",formatDate(x.changed_at)].forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});b.appendChild(tr)});byId("historyCard").scrollIntoView()}).catch(function(e){showMessage("siteAdminMessage","Could not load history: "+e.message)})}
+function deleteSite(r){if(!window.confirm("Delete Site Access record for "+r.site_name+" ("+r.sap_code+")? This also deletes its history."))return;functionRequest({action:"site_delete",id:r.id}).then(function(){showMessage("siteAdminMessage","Site Access record deleted.","ok");loadSiteRecords()}).catch(function(e){showMessage("siteAdminMessage","Could not delete record: "+e.message)})}
+function exportSiteExcel(){if(currentRole!=="admin")return;if(typeof XLSX==="undefined"){showMessage("siteAdminMessage","Excel library could not load. Check internet connection and try again.");return}
+ var rows=[["Project Type","SAP Code","Site Name","Site IP Address & AnyDesk ID","Password","Submitted By","Updated By","Created At","Updated At"]];
+ siteRecords.forEach(function(r){rows.push([r.project_name,r.sap_code,r.site_name,r.site_access_value,r.password||"",r.submitted_by||"",r.updated_by||"",r.created_at||"",r.updated_at||""])});
+ var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),"Site Access");
+ var calls=siteRecords.map(function(r){return functionRequest({action:"site_history",site_access_id:r.id}).then(function(res){return (res.data.history||[]).map(function(h){return [r.project_name,r.sap_code,r.site_name,h.old_access_value||"",h.new_access_value||"",h.changed_by||"",h.changed_at||""]})})});
+ Promise.all(calls).then(function(results){var hist=[["Project Type","SAP Code","Site Name","Previous Value","New Value","Changed By","Changed At"]];results.forEach(function(group){group.forEach(function(row){hist.push(row)})});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(hist),"IP AnyDesk History");XLSX.writeFile(wb,"ATOS_Site_Access_"+new Date().toISOString().slice(0,10)+".xlsx")}).catch(function(e){showMessage("siteAdminMessage","Could not export history: "+e.message)})}
+function showTab(which){var sw=which==="software";byId("softwarePanel").classList.toggle("hidden",!sw);byId("sitePanel").classList.toggle("hidden",sw);byId("tabSoftware").classList.toggle("active",sw);byId("tabSite").classList.toggle("active",!sw);if(!sw&&currentRole==="admin")loadSiteRecords()}
+function parseHash(){var out={},h=window.location.hash.replace(/^#/,""),parts=h?h.split("&"):[];for(var i=0;i<parts.length;i++){var p=parts[i].split("="),k=decodeURIComponent(p.shift()||""),v=decodeURIComponent(p.join("=")||"");out[k]=v}return out}
+function handleRecovery(){var hash=parseHash(),accessToken=hash.access_token||"",recoveryType=hash.type==="recovery";if(accessToken&&recoveryType){try{sessionStorage.setItem("atos_recovery_token",accessToken)}catch(e){}byId("loginCard").classList.add("hidden");byId("forgotCard").classList.add("hidden");byId("portalCard").classList.add("hidden");byId("recoveryCard").classList.remove("hidden");return true}var query=window.location.search;if(query&&query.indexOf("error=")!==-1){showLogin();showMessage("loginMessage","Password recovery link is invalid or expired. Request a new reset email.");return false}return false}
 
-byId("loginForm").addEventListener("submit",function(ev){
- ev.preventDefault();clearMessage("loginMessage");byId("loginButton").disabled=true;byId("loginButton").textContent="Signing in...";
- login(byId("userId").value,byId("password").value).catch(function(e){showMessage("loginMessage",e.message||"Login failed.")}).then(function(){
-  byId("loginButton").disabled=false;byId("loginButton").textContent="Login";
- },function(){byId("loginButton").disabled=false;byId("loginButton").textContent="Login"});
-});
-byId("forgotButton").addEventListener("click",showForgot);
-byId("backToLogin").addEventListener("click",showLogin);
-
-byId("forgotForm").addEventListener("submit",function(ev){
- ev.preventDefault();clearMessage("forgotMessage");
- var email;
- try{email=loginEmailForUsername(byId("forgotUserId").value)}catch(e){showMessage("forgotMessage",e.message);return}
- byId("forgotSubmit").disabled=true;byId("forgotSubmit").textContent="Sending...";
- request("POST",SUPABASE_URL+"/auth/v1/recover?redirect_to="+encodeURIComponent(REDIRECT_URL),{email:email},null).then(function(){
-  showMessage("forgotMessage","Password reset email sent. Open the newest email and click Reset password.","ok");
- }).catch(function(e){
-  showMessage("forgotMessage","Could not send reset email: "+e.message);
- }).then(function(){
-  byId("forgotSubmit").disabled=false;byId("forgotSubmit").textContent="Send reset email";
- },function(){
-  byId("forgotSubmit").disabled=false;byId("forgotSubmit").textContent="Send reset email";
- });
-});
-
-function parseHash(){
- var out={},h=window.location.hash.replace(/^#/,""),parts=h?h.split("&"):[];
- for(var i=0;i<parts.length;i++){
-  var p=parts[i].split("="),k=decodeURIComponent(p.shift()||""),v=decodeURIComponent(p.join("=")||"");
-  out[k]=v;
- }
- return out;
-}
-function handleRecovery(){
- var hash=parseHash();
- var accessToken=hash.access_token||"";
- var recoveryType=hash.type==="recovery";
- if(accessToken&&recoveryType){
-  try{sessionStorage.setItem("atos_recovery_token",accessToken)}catch(e){}
-  byId("loginCard").classList.add("hidden");
-  byId("forgotCard").classList.add("hidden");
-  byId("portalCard").classList.add("hidden");
-  byId("recoveryCard").classList.remove("hidden");
-  return true;
- }
- var query=window.location.search;
- if(query&&query.indexOf("error=")!==-1){
-  showLogin();showMessage("loginMessage","Password recovery link is invalid or expired. Request a new reset email.");
-  return false;
- }
- return false;
-}
-byId("recoveryForm").addEventListener("submit",function(ev){
- ev.preventDefault();clearMessage("recoveryMessage");
- var p=byId("recoveryPassword").value,c=byId("recoveryConfirm").value,token="";
- try{token=sessionStorage.getItem("atos_recovery_token")||""}catch(e){}
- if(p.length<8){showMessage("recoveryMessage","Password must be at least 8 characters.");return}
- if(p!==c){showMessage("recoveryMessage","Passwords do not match.");return}
- if(!token){showMessage("recoveryMessage","Recovery session is missing. Request a new reset email.");return}
- byId("recoverySubmit").disabled=true;byId("recoverySubmit").textContent="Updating...";
- request("PUT",SUPABASE_URL+"/auth/v1/user",{password:p},token).then(function(){
-  try{sessionStorage.removeItem("atos_recovery_token")}catch(e){}
-  window.history.replaceState(null,document.title,REDIRECT_URL);
-  byId("recoveryForm").reset();
-  showLogin();showMessage("loginMessage","Password updated successfully. Please sign in with your new password.","ok");
- }).catch(function(e){
-  showMessage("recoveryMessage","Could not update password: "+e.message);
- }).then(function(){
-  byId("recoverySubmit").disabled=false;byId("recoverySubmit").textContent="Update Password";
- },function(){
-  byId("recoverySubmit").disabled=false;byId("recoverySubmit").textContent="Update Password";
- });
-});
-
-byId("logoutButton").addEventListener("click",function(){
- var t=currentSession&&currentSession.access_token;
- if(t)request("POST",SUPABASE_URL+"/auth/v1/logout",{},t).then(function(){},function(){});
- clearSession();links=[];byId("portalCard").classList.add("hidden");byId("loginCard").classList.remove("hidden");byId("loginForm").reset();resetEdit();
-});
-byId("softwareForm").addEventListener("submit",function(ev){
- ev.preventDefault();if(currentRole!=="admin")return;clearMessage("portalMessage");
- var n=byId("softwareName").value.replace(/^\s+|\s+$/g,""),u=byId("softwareUrl").value.replace(/^\s+|\s+$/g,"");
- if(!n||!safeUrl(u)){showMessage("portalMessage","Enter a file name and a valid http/https download URL.");return}
- var id=byId("editId").value,m=id?"PATCH":"POST",url=SUPABASE_URL+"/rest/v1/software_links"+(id?"?id=eq."+encodeURIComponent(id):"");
- byId("saveButton").disabled=true;
- request(m,url,id?{name:n,download_url:u,updated_at:new Date().toISOString()}:{name:n,download_url:u},currentSession.access_token,{"Prefer":"return=minimal"}).then(function(){
-  resetEdit();showMessage("portalMessage",id?"Software link updated.":"Software link added.","ok");loadLinks();
- }).catch(function(e){showMessage("portalMessage","Could not save link: "+e.message)}).then(function(){
-  byId("saveButton").disabled=false;
- },function(){byId("saveButton").disabled=false});
-});
+byId("loginForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("loginMessage");byId("loginButton").disabled=true;byId("loginButton").textContent="Signing in...";login(byId("userId").value,byId("password").value).catch(function(e){showMessage("loginMessage",e.message||"Login failed.")}).then(function(){byId("loginButton").disabled=false;byId("loginButton").textContent="Login"},function(){byId("loginButton").disabled=false;byId("loginButton").textContent="Login"})});
+byId("forgotButton").addEventListener("click",showForgot);byId("backToLogin").addEventListener("click",showLogin);
+byId("forgotForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("forgotMessage");var email;try{email=loginEmailForUsername(byId("forgotUserId").value)}catch(e){showMessage("forgotMessage",e.message);return}byId("forgotSubmit").disabled=true;request("POST",SUPABASE_URL+"/auth/v1/recover?redirect_to="+encodeURIComponent(REDIRECT_URL),{email:email},null).then(function(){showMessage("forgotMessage","Password reset email sent. Open the newest email and click Reset password.","ok")}).catch(function(e){showMessage("forgotMessage","Could not send reset email: "+e.message)}).then(function(){byId("forgotSubmit").disabled=false},function(){byId("forgotSubmit").disabled=false})});
+byId("recoveryForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("recoveryMessage");var p=byId("recoveryPassword").value,c=byId("recoveryConfirm").value,token="";try{token=sessionStorage.getItem("atos_recovery_token")||""}catch(e){}if(p.length<8){showMessage("recoveryMessage","Password must be at least 8 characters.");return}if(p!==c){showMessage("recoveryMessage","Passwords do not match.");return}if(!token){showMessage("recoveryMessage","Recovery session is missing. Request a new reset email.");return}byId("recoverySubmit").disabled=true;request("PUT",SUPABASE_URL+"/auth/v1/user",{password:p},token).then(function(){try{sessionStorage.removeItem("atos_recovery_token")}catch(e){}window.history.replaceState(null,document.title,REDIRECT_URL);byId("recoveryForm").reset();showLogin();showMessage("loginMessage","Password updated successfully. Please sign in with your new password.","ok")}).catch(function(e){showMessage("recoveryMessage","Could not update password: "+e.message)}).then(function(){byId("recoverySubmit").disabled=false},function(){byId("recoverySubmit").disabled=false})});
+byId("logoutButton").addEventListener("click",function(){var t=currentSession&&currentSession.access_token;if(t)request("POST",SUPABASE_URL+"/auth/v1/logout",{},t).then(function(){},function(){});clearSession();links=[];siteRecords=[];byId("portalCard").classList.add("hidden");byId("loginCard").classList.remove("hidden");byId("loginForm").reset();resetEdit()});
+byId("tabSoftware").addEventListener("click",function(){showTab("software")});byId("tabSite").addEventListener("click",function(){showTab("site")});
+byId("softwareProjectFilter").addEventListener("change",renderLinks);
+byId("softwareForm").addEventListener("submit",function(ev){ev.preventDefault();if(currentRole!=="admin")return;clearMessage("portalMessage");var pid=byId("softwareProject").value,n=byId("softwareName").value.replace(/^\s+|\s+$/g,""),u=byId("softwareUrl").value.replace(/^\s+|\s+$/g,"");if(!pid||!n||!safeUrl(u)){showMessage("portalMessage","Select project, enter file name and a valid http/https URL.");return}var id=byId("editId").value,m=id?"PATCH":"POST",url=SUPABASE_URL+"/rest/v1/software_links"+(id?"?id=eq."+encodeURIComponent(id):"");byId("saveButton").disabled=true;request(m,url,id?{project_id:pid,name:n,download_url:u,updated_at:new Date().toISOString()}:{project_id:pid,name:n,download_url:u},currentSession.access_token,{"Prefer":"return=minimal"}).then(function(){resetEdit();showMessage("portalMessage",id?"Software link updated.":"Software link added.","ok");loadLinks()}).catch(function(e){showMessage("portalMessage","Could not save link: "+e.message)}).then(function(){byId("saveButton").disabled=false},function(){byId("saveButton").disabled=false})});
 byId("cancelEdit").addEventListener("click",resetEdit);
-byId("addUserForm").addEventListener("submit",function(ev){
- ev.preventDefault();clearMessage("userMessage");
- var u=byId("newUsername").value.replace(/^\s+|\s+$/g,"").toLowerCase(),p=byId("newUserPassword").value;
- if(!/^[a-z0-9._-]{3,40}$/.test(u)){showMessage("userMessage","User ID must be 3-40 letters, numbers, dots, underscores or hyphens.");return}
- if(p.length<8){showMessage("userMessage","Password must be at least 8 characters.");return}
- byId("addUserButton").disabled=true;
- functionRequest({action:"create",username:u,password:p}).then(function(){
-  byId("addUserForm").reset();showMessage("userMessage","Engineer account created successfully.","ok");loadUsers();
- }).catch(function(e){showMessage("userMessage","Could not create user: "+e.message)}).then(function(){
-  byId("addUserButton").disabled=false;
- },function(){byId("addUserButton").disabled=false});
-});
-byId("adminAccountForm").addEventListener("submit",function(ev){
- ev.preventDefault();clearMessage("adminAccountMessage");
- var p=byId("adminNewPassword").value;
- if(p.length<8){showMessage("adminAccountMessage","Password must be at least 8 characters.");return}
- byId("saveAdminAccount").disabled=true;
- functionRequest({action:"admin_password",password:p}).then(function(){
-  byId("adminAccountForm").reset();showMessage("adminAccountMessage","Admin password updated. Sign in again with the new password.","ok");
- }).catch(function(e){showMessage("adminAccountMessage","Could not update Admin password: "+e.message)}).then(function(){
-  byId("saveAdminAccount").disabled=false;
- },function(){byId("saveAdminAccount").disabled=false});
-});
-function restoreSession(){
- var s=readSession();if(!s||!s.access_token)return;
- request("GET",SUPABASE_URL+"/auth/v1/user",null,s.access_token).then(function(r){
-  currentUser=r.data;currentRole=roleForUser(currentUser);
-  if(!currentRole){clearSession();return}
-  currentSession=s;showPortal();
- }).catch(function(){clearSession()});
-}
+byId("addUserForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("userMessage");var u=byId("newUsername").value.replace(/^\s+|\s+$/g,"").toLowerCase(),p=byId("newUserPassword").value;if(!/^[a-z0-9._-]{3,40}$/.test(u)){showMessage("userMessage","User ID must be 3-40 letters, numbers, dots, underscores or hyphens.");return}if(p.length<8){showMessage("userMessage","Password must be at least 8 characters.");return}byId("addUserButton").disabled=true;functionRequest({action:"create",username:u,password:p}).then(function(){byId("addUserForm").reset();showMessage("userMessage","Engineer account created successfully.","ok");loadUsers()}).catch(function(e){showMessage("userMessage","Could not create user: "+e.message)}).then(function(){byId("addUserButton").disabled=false},function(){byId("addUserButton").disabled=false})});
+byId("adminAccountForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("adminAccountMessage");var p=byId("adminNewPassword").value;if(p.length<8){showMessage("adminAccountMessage","Password must be at least 8 characters.");return}byId("saveAdminAccount").disabled=true;functionRequest({action:"admin_password",password:p}).then(function(){byId("adminAccountForm").reset();showMessage("adminAccountMessage","Admin password updated. Sign in again with the new password.","ok")}).catch(function(e){showMessage("adminAccountMessage","Could not update Admin password: "+e.message)}).then(function(){byId("saveAdminAccount").disabled=false},function(){byId("saveAdminAccount").disabled=false})});
+byId("siteSubmitForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("siteSubmitMessage");var p={action:"site_submit",project_id:byId("siteProject").value,sap_code:byId("siteSap").value,site_name:byId("siteName").value,site_access_value:byId("siteAccessValue").value,password:byId("sitePassword").value};byId("siteSubmitButton").disabled=true;functionRequest(p).then(function(){byId("siteSubmitForm").reset();showMessage("siteSubmitMessage","Site Access Details submitted successfully.","ok")}).catch(function(e){showMessage("siteSubmitMessage","Could not submit details: "+e.message)}).then(function(){byId("siteSubmitButton").disabled=false},function(){byId("siteSubmitButton").disabled=false})});
+byId("refreshSites").addEventListener("click",loadSiteRecords);byId("siteFilterProject").addEventListener("change",loadSiteRecords);
+byId("siteFilterSap").addEventListener("input",function(){if(window.siteSearchTimer)clearTimeout(window.siteSearchTimer);window.siteSearchTimer=setTimeout(loadSiteRecords,350)});
+byId("siteEditForm").addEventListener("submit",function(ev){ev.preventDefault();clearMessage("siteEditMessage");var p={action:"site_update",id:byId("siteEditId").value,project_id:byId("siteEditProject").value,sap_code:byId("siteEditSap").value,site_name:byId("siteEditName").value,site_access_value:byId("siteEditAccess").value,password:byId("siteEditPassword").value};byId("siteEditSave").disabled=true;functionRequest(p).then(function(){showMessage("siteEditMessage","Site Access record updated successfully.","ok");byId("siteEditForm").reset();byId("siteEditCard").classList.add("hidden");loadSiteRecords()}).catch(function(e){showMessage("siteEditMessage","Could not update record: "+e.message)}).then(function(){byId("siteEditSave").disabled=false},function(){byId("siteEditSave").disabled=false})});
+byId("siteEditCancel").addEventListener("click",function(){byId("siteEditCard").classList.add("hidden")});byId("closeHistory").addEventListener("click",function(){byId("historyCard").classList.add("hidden")});
+byId("exportSites").addEventListener("click",exportSiteExcel);
+function restoreSession(){var s=readSession();if(!s||!s.access_token)return;request("GET",SUPABASE_URL+"/auth/v1/user",null,s.access_token).then(function(r){currentUser=r.data;currentRole=roleForUser(currentUser);if(!currentRole){clearSession();return}currentSession=s;showPortal()}).catch(function(){clearSession()})}
 if(!handleRecovery())restoreSession();
 </script>
 </body>
